@@ -1,0 +1,9 @@
+.cloud0301 > .chatgpt-browser-notice { margin: 0; }
+.chatgpt-browser-notice__title { display: block; }
+.chatgpt-browser-notice p { margin: 6px 0 0; }
+.chatgpt-browser-notice a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.chatgpt-browser-notice--compact { display: flex; align-items: flex-start; gap: 10px; padding: 16px 20px; border: 1px solid #fde3b8; border-radius: 14px; background: #fff8ee; color: #9a4509; font-size: 14px; line-height: 22px; }
+.chatgpt-browser-notice--compact > svg { flex: none; margin-top: 2px; }
+.chatgpt-browser-notice--compact .chatgpt-browser-notice__title { font-size: 15px; line-height: 22px; }
+.chatgpt-browser-notice--compact p { margin: 4px 0 0; }
+@media (max-width: 520px) { .chatgpt-browser-notice--compact { padding: 12px 14px; font-size: 13px; line-height: 20px; } }

@@ -1,0 +1,61 @@
+name: activationsite
+
+services:
+  app:
+    build:
+      context: .
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 20s
+    env_file:
+      - path: ./deploy/app.env
+        format: raw
+    environment:
+      TUTORIAL_DOMAIN: ${TUTORIAL_DOMAIN:-tutorial.subzy.store}
+    expose:
+      - "3001"
+    read_only: true
+    volumes:
+      - app_data:/app/data
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      DOMAIN: ${DOMAIN:?Run sudo bash deploy.sh to configure DOMAIN}
+      TUTORIAL_DOMAIN: ${TUTORIAL_DOMAIN:-tutorial.subzy.store}
+      ACME_EMAIL: ${ACME_EMAIL:?Run sudo bash deploy.sh to configure ACME_EMAIL}
+    ports:
+      - "80:80/tcp"
+      - "443:443/tcp"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  app_data:
+  caddy_data:
+  caddy_config:

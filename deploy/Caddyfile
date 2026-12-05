@@ -1,0 +1,12 @@
+{
+	email {$ACME_EMAIL}
+}
+
+{$DOMAIN}, {$TUTORIAL_DOMAIN} {
+	# Caddy obtains/renews certificates and redirects HTTP to HTTPS automatically.
+	# Preserve Host: Express selects the tutorial page on TUTORIAL_DOMAIN.
+	# Access logging is intentionally disabled: URLs can contain activation keys.
+	# text/event-stream is flushed immediately by Caddy's default proxy behavior.
+	# Preserve cancellation on disconnect and do not add stream/read timeouts.
+	reverse_proxy app:3001
+}

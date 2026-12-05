@@ -1,0 +1,27 @@
+.claude-account-field.field { gap: 8px; }
+.claude-account-field__label-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+.claude-account-field__label-row > label { min-width: 0; font-size: 13px; line-height: 20px; }
+.claude-account-field__help { display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex-shrink: 0; min-height: 32px; padding: 5px 9px; border: 1px solid #f2d7c5; border-radius: 8px; background: #fff5eb; color: #b45309; font-size: 12px; line-height: 20px; font-weight: 500; white-space: nowrap; transition: background .2s, border-color .2s; }
+.claude-account-field__help:hover, .claude-account-field__help[aria-expanded='true'] { background: #ffeddc; border-color: #e9b78f; }
+.claude-account-field__help > svg { flex-shrink: 0; }
+.claude-account-field__chevron { display: inline-flex; transition: transform .2s; }
+.claude-account-field__chevron.is-open { transform: rotate(180deg); }
+.claude-account-field__instruction { padding: 12px 14px; border: 1px solid #f0dac9; border-radius: 10px; background: #fffaf5; box-shadow: 0 4px 12px #9a341209; }
+.claude-account-field__instruction-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.claude-account-field__instruction-header p { margin: 0; color: #526176; font-size: 13px; line-height: 20px; font-weight: 500; }
+.claude-account-field__close { display: grid; place-items: center; flex-shrink: 0; width: 28px; height: 28px; margin: -4px -5px 0 0; padding: 0; border: 0; border-radius: 6px; background: transparent; color: #8a7567; }
+.claude-account-field__close:hover { background: #fff0e1; color: #9a3412; }
+.claude-account-field__link { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; margin-top: 8px; color: #b45309; font-size: 13px; line-height: 20px; text-decoration: underline; text-decoration-color: #e8bea0; text-underline-offset: 3px; }
+.claude-account-field__link > span { min-width: 0; overflow-wrap: anywhere; }
+.claude-account-field__link > svg { flex-shrink: 0; }
+.claude-account-field__link:hover { color: #9a3412; text-decoration-color: currentColor; }
+.claude-account-field__instruction .claude-account-field__note { margin: 7px 0 0; color: var(--muted); font-size: 11px; line-height: 17px; }
+.claude-account-field__note a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+
+@media (max-width: 360px) {
+  .claude-account-field__label-row { gap: 8px; }
+  .claude-account-field__help { padding: 5px 7px; }
+  .claude-account-field__chevron { display: none; }
+  .claude-account-field__instruction { padding: 11px 12px; }
+  .claude-account-field__link { font-size: 12px; }
+}

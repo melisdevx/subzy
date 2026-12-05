@@ -1,0 +1,111 @@
+.robot-mascot {
+  --robot-rotate-x: 0deg;
+  --robot-rotate-y: 0deg;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 340px;
+  max-width: 100%;
+  height: 380px;
+  margin-inline: auto;
+  perspective: 900px;
+  user-select: none;
+}
+
+.robot-mascot::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 22px -8px 38px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgb(64 158 255 / 12%) 0%, rgb(64 158 255 / 5%) 42%, rgb(64 158 255 / 0%) 72%);
+  pointer-events: none;
+}
+
+.robot-mascot__tilt {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  transform: rotateX(var(--robot-rotate-x)) rotateY(var(--robot-rotate-y));
+  transform-style: preserve-3d;
+  transition: transform 200ms ease-out;
+  pointer-events: none;
+}
+
+.robot-mascot__image {
+  display: block;
+  width: 100%;
+  height: 340px;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 16px rgb(43 82 121 / 13%)) drop-shadow(0 3px 4px rgb(43 82 121 / 7%));
+  animation: robot-mascot-float 7s ease-in-out infinite;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.robot-mascot__shadow {
+  position: absolute;
+  bottom: 17px;
+  left: 25%;
+  width: 50%;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgb(63 104 141 / 14%), rgb(63 104 141 / 0%) 72%);
+  filter: blur(4px);
+  animation: robot-mascot-shadow 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.robot-mascot--claude {
+  width: 380px;
+  height: 420px;
+  margin-top: 24px;
+}
+
+.robot-mascot--claude::before { background: none; }
+
+.robot-mascot--claude .robot-mascot__image {
+  height: 380px;
+  filter: drop-shadow(0 18px 18px rgb(112 72 40 / 13%)) drop-shadow(0 3px 5px rgb(112 72 40 / 8%));
+}
+
+.robot-mascot--claude .robot-mascot__shadow {
+  background: radial-gradient(ellipse at center, rgb(112 72 40 / 13%), rgb(112 72 40 / 0%) 72%);
+}
+
+@keyframes robot-mascot-float {
+  0%, 100% { transform: translate3d(0, 0, 12px); }
+  50% { transform: translate3d(0, -8px, 12px); }
+}
+
+@keyframes robot-mascot-shadow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(.9); opacity: .7; }
+}
+
+@media (max-width: 700px) {
+  .robot-mascot { width: 220px; height: 230px; }
+  .robot-mascot__image { height: 220px; }
+  .robot-mascot__shadow { bottom: 1px; height: 12px; }
+  .robot-mascot::before { inset: 8px -8px 18px; }
+}
+
+@media (max-width: 1050px) {
+  .robot-mascot--claude { width: 300px; height: 330px; margin-top: 0; }
+  .robot-mascot--claude .robot-mascot__image { height: 300px; }
+  .robot-mascot--claude .robot-mascot__shadow { bottom: 10px; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .robot-mascot { perspective: none; }
+  .robot-mascot__tilt { transform: none; transition: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robot-mascot { perspective: none; }
+  .robot-mascot__tilt { transform: none; transition: none; }
+  .robot-mascot__image, .robot-mascot__shadow { animation: none; }
+}

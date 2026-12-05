@@ -1,0 +1,33 @@
+# Only application/build inputs enter the build context. Secrets, Git history,
+# documentation, local node_modules, and deployment backups are excluded.
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!tsconfig.json
+!vite.config.ts
+!playwright.config.ts
+!index.html
+!tutorial/
+!tutorial/**
+!src/
+!src/**
+!server/
+!server/**
+!public/
+!public/**
+!e2e/
+!e2e/**
+
+# Keep environment files excluded even if one is placed inside a source folder.
+**/.env
+**/.env.*
+**/*.env
+**/node_modules
+**/*.log
+**/data
+**/cloud0301-orders*.json
+
+# Durable ledgers and recovery files contain replacement credentials.
+**/jz-google-operations*.json*
+**/backups

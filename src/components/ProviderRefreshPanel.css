@@ -1,0 +1,25 @@
+.provider-refresh { min-width: 0; }
+.provider-refresh .field-hint a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.provider-refresh__details { margin-top: 16px; }
+.provider-refresh__details .summary-list { margin-block: 12px; }
+.provider-refresh__retry { margin-top: 16px; }
+.provider-refresh__request-id { overflow-wrap: anywhere; }
+.provider-refresh .form-actions { flex-wrap: wrap; }
+.provider-refresh--provider { margin-top: 10px; }
+.provider-refresh__header h3 { margin: 0 0 6px; color: #0f172a; font-size: 22px; line-height: 31px; font-weight: 700; }
+.provider-refresh__header p { margin: 0 0 16px; color: #64748b; font-size: 14px; line-height: 21px; }
+.provider-refresh__card { min-width: 0; padding: 26px; border-radius: 22px; background: linear-gradient(145deg, #fff, #f4f7ff); box-shadow: 0 20px 45px #0f172a1f; }
+.provider-refresh__card > form { margin: 0 0 18px; }
+.provider-refresh__card .field { margin: 0 0 18px; gap: 8px; color: #606266; font-size: 14px; line-height: 22px; }
+.provider-refresh__card .required { color: #f56c6c; }
+.provider-refresh__textarea-wrap { position: relative; display: block; min-width: 0; }
+.provider-refresh__card .textarea { min-height: 136px; height: 136px; padding: 10px 10px 24px; border: 1px solid #dcdfe6; border-radius: 4px; background: #fff; color: #303133; font-family: inherit; font-size: 16px; line-height: 24px; resize: vertical; }
+.provider-refresh__card .textarea::placeholder { color: #a8abb2; }
+.provider-refresh__card .textarea:focus { border-color: #409eff; box-shadow: 0 0 0 1px #409eff; }
+.provider-refresh__character-count { position: absolute; right: 12px; bottom: 5px; color: #909399; font-size: 12px; line-height: 20px; pointer-events: none; }
+.provider-refresh__card .button--primary { min-height: 40px; padding: 10px 19px; border: 1px solid #409eff; border-radius: 4px; background: #409eff; color: #fff; font-size: 14px; line-height: 18px; font-weight: 400; }
+.provider-refresh__card .button--primary:hover:not(:disabled) { background: #66b1ff; border-color: #66b1ff; }
+@media (max-width: 520px) {
+  .provider-refresh__card { padding: 20px; }
+  .provider-refresh__header h3 { font-size: 22px; line-height: 30px; }
+}
