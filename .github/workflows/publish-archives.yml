@@ -1,0 +1,84 @@
+name: Publish site archives
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/publish-archives.yml
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: subzy-site-archives
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Archive the tracked source files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git ls-tree -rz --name-only "$GITHUB_SHA" | python3 -c '
+          from pathlib import PurePosixPath
+          import sys
+          for raw in sys.stdin.buffer.read().split(b"\0"):
+              if not raw:
+                  continue
+              path = PurePosixPath(raw.decode())
+              name = path.name.lower()
+              if name == ".env.example":
+                  continue
+              if (name == ".env" or name.startswith(".env.") or name.endswith(".env")
+                  or path.suffix.lower() in {".pem", ".key", ".p12", ".pfx", ".db", ".sqlite", ".sqlite3"}
+                  or {"node_modules", "dist", "backups", "artifacts", "data"} & set(path.parts)):
+                  sys.exit("Unexpected local or sensitive path in the Git tree: " + str(path))
+          '
+          output="$RUNNER_TEMP/subzy-archives"
+          mkdir -p "$output"
+          stem="subzy-activate-${GITHUB_SHA:0:12}"
+          git archive --format=tar --prefix=subzy/ "$GITHUB_SHA" -- . ':(exclude).github' | gzip -n > "$output/$stem.tar.gz"
+          git archive --format=zip --prefix=subzy/ --output="$output/$stem.zip" "$GITHUB_SHA" -- . ':(exclude).github'
+
+      - uses: oras-project/setup-oras@22ce207df3b08e061f537244349aac6ae1d214f6 # v1.2.4
+        with:
+          version: '1.3.0'
+
+      - name: Publish and verify both archives
+        shell: bash
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$GHCR_TOKEN" | oras login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          unset GHCR_TOKEN
+          package="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/subzy-archives"
+          reference="$package:sha-${GITHUB_SHA:0:12}"
+          stem="subzy-activate-${GITHUB_SHA:0:12}"
+          cd "$RUNNER_TEMP/subzy-archives"
+          sha256sum "$stem.tar.gz" "$stem.zip" > SHA256SUMS
+          oras push --image-spec v1.0 \
+            --artifact-type application/vnd.subzy.site.archives.v1 \
+            --annotation "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --annotation "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --annotation "org.opencontainers.image.description=Subzy activation site source archives" \
+            "$reference" "$stem.tar.gz:application/gzip" "$stem.zip:application/zip"
+          mkdir verified
+          oras pull --output verified "$reference"
+          (cd verified && sha256sum --check ../SHA256SUMS)
+          oras tag "$reference" latest
+          test "$(oras resolve "$package:latest")" = "$(oras resolve "$reference")"
+          {
+            printf 'Package: `%s`\n\n' "$reference"
+            printf 'Download both archives with `oras pull %s`.\n' "$reference"
+          } >> "$GITHUB_STEP_SUMMARY"
