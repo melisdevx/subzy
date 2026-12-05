@@ -9,7 +9,7 @@ on:
       - .github/workflows/publish-archives.yml
 
 permissions:
-  contents: read
+  contents: write
   packages: write
 
 concurrency:
@@ -90,3 +90,30 @@ jobs:
             printf 'Package: `%s`\n\n' "$reference"
             printf 'Download both archives with `oras pull %s`.\n' "$reference"
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Create GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag="site-${GITHUB_SHA:0:12}"
+          stem="subzy-activate-${GITHUB_SHA:0:12}"
+          verified="$RUNNER_TEMP/subzy-archives/verified"
+          release="$RUNNER_TEMP/subzy-release"
+          mkdir -p "$release"
+          cp "$verified/$stem.tar.gz" "$release/subzy-activate.tar.gz"
+          cp "$verified/$stem.zip" "$release/subzy-activate.zip"
+
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$tag" "$release/subzy-activate.tar.gz" "$release/subzy-activate.zip" \
+              --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
+              --title "Subzy Activation Site · ${GITHUB_SHA:0:12}" \
+              --notes "Архивы исходников activate.subzy.store в форматах ZIP и TAR.GZ. Рабочие настройки и данные сервера не входят в архивы."
+          fi
+
+          mkdir "$release/downloaded"
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern 'subzy-activate.*' --dir "$release/downloaded"
+          cmp "$release/subzy-activate.tar.gz" "$release/downloaded/subzy-activate.tar.gz"
+          cmp "$release/subzy-activate.zip" "$release/downloaded/subzy-activate.zip"
+          printf 'Release: %s/%s/releases/tag/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$tag" >> "$GITHUB_STEP_SUMMARY"
