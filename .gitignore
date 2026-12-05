@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+test-results/
+playwright-report/
+artifacts/
+deploy/app.env
+backups/
+data/
+.activationsite-managed
+
+# Keep local deployment secrets and databases out of Git.
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite*
+*.db*
+*.env
